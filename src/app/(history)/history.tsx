@@ -1,13 +1,10 @@
-import { useFocusEffect } from "@react-navigation/native";
-import { router } from "expo-router";
+import { useFocusEffect } from "expo-router/react-navigation";
 import { useCallback, useMemo, useState } from "react";
 import { FlatList, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { BiometricGate } from "@/components/biometric-gate";
 import { DeleteConfirmModal } from "@/components/delete-confirm-modal";
 import { PatientGroupCard } from "@/components/patient-group-card";
-import { PrimaryButton } from "@/components/primary-button";
 import { TextField } from "@/components/text-field";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
@@ -62,9 +59,8 @@ export default function HistoryScreen() {
   }
 
   return (
-    <BiometricGate>
       <ThemedView style={styles.container}>
-        <SafeAreaView style={styles.safeArea}>
+        <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
           <ThemedView style={styles.header}>
             <ThemedText type="subtitle">History</ThemedText>
             <TextField
@@ -89,7 +85,7 @@ export default function HistoryScreen() {
                 >
                   No saved records yet.
                 </ThemedText>
-              ) : null
+              ) : undefined
             }
             renderItem={({ item }) => (
               <PatientGroupCard
@@ -97,12 +93,6 @@ export default function HistoryScreen() {
                 onDeleteRecord={setPendingDeleteId}
               />
             )}
-          />
-
-          <PrimaryButton
-            label="Back"
-            variant="secondary"
-            onPress={() => router.back()}
           />
         </SafeAreaView>
 
@@ -112,7 +102,6 @@ export default function HistoryScreen() {
           onConfirm={confirmDelete}
         />
       </ThemedView>
-    </BiometricGate>
   );
 }
 
@@ -121,7 +110,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     maxWidth: MaxContentWidth,
-    alignSelf: "center",
     width: "100%",
     paddingHorizontal: Spacing.five,
     gap: Spacing.four,

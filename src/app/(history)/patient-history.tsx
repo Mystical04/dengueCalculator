@@ -1,4 +1,4 @@
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect } from "expo-router/react-navigation";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";
 import { FlatList, StyleSheet } from "react-native";
@@ -42,7 +42,7 @@ export default function PatientHistoryScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={["left", "right"]} style={styles.safeArea}>
         <ThemedView style={styles.header}>
           <ThemedText type="subtitle">
             {records[0]?.name ?? "Patient"} History
@@ -82,11 +82,6 @@ export default function PatientHistoryScreen() {
             }
           />
         )}
-        <PrimaryButton
-          label="Back"
-          variant="secondary"
-          onPress={() => router.back()}
-        />
       </SafeAreaView>
 
       <DeleteConfirmModal
@@ -103,11 +98,11 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     maxWidth: MaxContentWidth,
-    alignSelf: "center",
     width: "100%",
     paddingHorizontal: Spacing.five,
+    paddingBottom: Spacing.three,
     gap: Spacing.four,
   },
-  header: { gap: Spacing.two, paddingTop: Spacing.five },
+  header: { gap: Spacing.two, paddingTop: Spacing.two },
   listContent: { gap: Spacing.three, paddingBottom: Spacing.five },
 });

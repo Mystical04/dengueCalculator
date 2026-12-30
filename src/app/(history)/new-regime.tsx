@@ -70,7 +70,7 @@ export default function NewRegimeScreen() {
   if (!baseRecord) {
     return (
       <ThemedView style={styles.container}>
-        <SafeAreaView style={styles.safeArea}>
+        <SafeAreaView edges={["left", "right"]} style={styles.safeArea}>
           <ThemedText type="small" themeColor="textSecondary">
             Loading…
           </ThemedText>
@@ -81,7 +81,7 @@ export default function NewRegimeScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={["left", "right"]} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
           <ThemedText type="subtitle">New Fluid Regime</ThemedText>
 
@@ -147,7 +147,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     maxWidth: MaxContentWidth,
-    alignSelf: "center",
     width: "100%",
   },
   scrollContent: { padding: Spacing.five, gap: Spacing.four },
