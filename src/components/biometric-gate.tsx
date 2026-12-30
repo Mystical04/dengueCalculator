@@ -1,4 +1,5 @@
-import { ReactNode, useEffect, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { ReactNode, useCallback, useRef, useState } from "react";
 import { StyleSheet } from "react-native";
 
 import { PrimaryButton } from "@/components/primary-button";
@@ -16,17 +17,29 @@ type GateState = "checking" | "unlocked" | "locked" | "no-lock-set-up";
 export function BiometricGate({ children }: BiometricGateProps) {
   const [state, setState] = useState<GateState>("checking");
 
-  async function authenticate() {
+  const attempt = useRef(0);
+
+  const authenticate = useCallback(async () => {
+    const current = ++attempt.current;
     setState("checking");
     const result = await authenticateDevice("Unlock patient history");
+    // Ignore a result that arrives after the user has left the tab.
+    if (current !== attempt.current) return;
     if (result === "success") setState("unlocked");
     else if (result === "failed") setState("locked");
     else setState("no-lock-set-up");
-  }
-
-  useEffect(() => {
-    authenticate();
   }, []);
+
+  // Tabs stay mounted, so lock again whenever the History tab loses focus.
+  useFocusEffect(
+    useCallback(() => {
+      authenticate();
+      return () => {
+        attempt.current++;
+        setState("checking");
+      };
+    }, [authenticate]),
+  );
 
   if (state === "checking") {
     return (

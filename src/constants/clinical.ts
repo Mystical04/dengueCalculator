@@ -1,5 +1,10 @@
 import { FluidRateOption } from "@/types/dengue";
 
+// Guideline the formulas and fluid rates below come from, shown on the Results
+// page. Change it only when those values are updated to match a new edition.
+export const CPG_SOURCE_LABEL =
+  "Based on CPG Management of Dengue Infection in Adults, 3rd Edition (2015)";
+
 export const WEIGHT_MIN_KG = 20;
 export const WEIGHT_MAX_KG = 300;
 export const HEIGHT_MIN_CM = 100;

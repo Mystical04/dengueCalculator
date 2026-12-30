@@ -14,15 +14,13 @@ import {
   WEIGHT_MIN_KG,
 } from "@/constants/clinical";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
-import { useTheme } from "@/hooks/use-theme";
 import { Gender, PatientSummary } from "@/types/dengue";
 import { authenticateDevice } from "@/utils/biometric";
 import { getPatientList, hasHistoryRecords } from "@/utils/history-db";
-import { Ionicons } from "@expo/vector-icons";
-import { useFocusEffect } from "@react-navigation/native";
-import { router } from "expo-router";
+import { useFocusEffect } from "expo-router/react-navigation";
+import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 function validateWeight(value: string): string | undefined {
@@ -46,7 +44,12 @@ function validateHeight(value: string): string | undefined {
 }
 
 export default function CalculatorScreen() {
-  const theme = useTheme();
+  // Reset on the results screen sends a new value, which remounts a blank form.
+  const { reset } = useLocalSearchParams<{ reset?: string }>();
+  return <CalculatorForm key={reset ?? "initial"} />;
+}
+
+function CalculatorForm() {
   const [gender, setGender] = useState<Gender | null>(null);
   const [weight, setWeight] = useState("");
   const [height, setHeight] = useState("");
@@ -94,13 +97,14 @@ export default function CalculatorScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={["top", "left", "right"]} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
-          <View style={styles.headerRow}>
+          <View style={styles.header}>
             <ThemedText type="subtitle">Patient Information</ThemedText>
-            <Pressable onPress={() => router.push("/history")} hitSlop={8}>
-              <Ionicons name="time-outline" size={24} color={theme.primary} />
-            </Pressable>
+            <ThemedText type="small" themeColor="textSecondary">
+              For adult dengue patient only. Not for pediatric use or general
+              fluid therapy. Follow your supposedly Clinical Practice Guideline.
+            </ThemedText>
           </View>
           <NoticeBanner message="Please double-check the measurements before proceeding. Accurate height and weight are essential for a correct calculation."></NoticeBanner>
 
@@ -173,14 +177,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     maxWidth: MaxContentWidth,
-    alignSelf: "center",
     width: "100%",
   },
   scrollContent: { padding: Spacing.five, gap: Spacing.four },
-  headerRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
+  header: { gap: Spacing.two },
   section: { gap: Spacing.two },
 });

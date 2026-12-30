@@ -41,7 +41,7 @@ export default function HistoryDetailScreen() {
   if (loading || !record) {
     return (
       <ThemedView style={styles.container}>
-        <SafeAreaView style={styles.safeArea}>
+        <SafeAreaView edges={["left", "right"]} style={styles.safeArea}>
           <ThemedText type="small" themeColor="textSecondary">
             {loading ? "Loading…" : "Record not found."}
           </ThemedText>
@@ -59,7 +59,7 @@ export default function HistoryDetailScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={["left", "right"]} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
           <View style={styles.headerRow}>
             <ThemedText type="subtitle">Record Detail</ThemedText>
@@ -143,12 +143,6 @@ export default function HistoryDetailScreen() {
               },
             ]}
           />
-
-          <PrimaryButton
-            label="Back to History"
-            variant="secondary"
-            onPress={() => router.back()}
-          />
         </ScrollView>
       </SafeAreaView>
 
@@ -166,7 +160,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     maxWidth: MaxContentWidth,
-    alignSelf: "center",
     width: "100%",
   },
   scrollContent: { padding: Spacing.five, gap: Spacing.four },

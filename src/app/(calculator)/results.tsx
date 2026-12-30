@@ -11,6 +11,7 @@ import { ResultCard } from "@/components/result-card";
 import { ShockStatusSelector } from "@/components/shock-status-selector";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
+import { CPG_SOURCE_LABEL } from "@/constants/clinical";
 import { MaxContentWidth, Spacing } from "@/constants/theme";
 import { FluidRateOption, Gender, ShockStatus } from "@/types/dengue";
 import {
@@ -78,8 +79,10 @@ export default function ResultsScreen() {
   }
 
   function handleReset() {
-    router.dismissAll();
-    router.push("/calculator");
+    router.dismissTo({
+      pathname: "/",
+      params: { reset: String(Date.now()) },
+    });
   }
 
   async function persistRecord(name: string, mrn: string) {
@@ -124,9 +127,14 @@ export default function ResultsScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView edges={["left", "right"]} style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
-          <ThemedText type="subtitle">Results</ThemedText>
+          <View style={styles.header}>
+            <ThemedText type="subtitle">Results</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              {CPG_SOURCE_LABEL}
+            </ThemedText>
+          </View>
 
           <ResultCard
             title="Patient Details"
@@ -269,10 +277,10 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     maxWidth: MaxContentWidth,
-    alignSelf: "center",
     width: "100%",
   },
   scrollContent: { padding: Spacing.five, gap: Spacing.four },
+  header: { gap: Spacing.two },
   section: { gap: Spacing.two },
   card: {
     borderRadius: Spacing.four,
