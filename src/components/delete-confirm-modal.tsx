@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal, StyleSheet } from "react-native";
 
 import { PrimaryButton } from "@/components/primary-button";
@@ -19,13 +19,15 @@ export function DeleteConfirmModal({
 }: DeleteConfirmModalProps) {
   const [step, setStep] = useState<1 | 2>(1);
 
+  useEffect(() => {
+    if (!visible) setStep(1);
+  }, [visible]);
+
   function handleClose() {
-    setStep(1);
     onCancel();
   }
 
   function handleDelete() {
-    setStep(1);
     onConfirm();
   }
 

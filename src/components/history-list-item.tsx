@@ -63,7 +63,7 @@ export function HistoryListItem({
         </ThemedText>
       </Pressable>
       {onDelete && (
-        <View style={styles.deleteOverlay}>
+        <View style={styles.deleteSlot}>
           <DeleteIconButton onPress={onDelete} />
         </View>
       )}
@@ -72,12 +72,12 @@ export function HistoryListItem({
 }
 
 const styles = StyleSheet.create({
-  row: { position: "relative" },
+  row: { flexDirection: "row", alignItems: "flex-start", gap: Spacing.two },
   card: {
+    flex: 1,
     borderWidth: 1,
     borderRadius: Spacing.four,
     padding: Spacing.four,
-    paddingRight: Spacing.six,
     gap: 2,
   },
   headerRow: {
@@ -92,9 +92,7 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.five,
   },
   badgeText: { fontSize: 11 },
-  deleteOverlay: {
-    position: "absolute",
-    top: Spacing.two,
-    right: Spacing.two,
+  deleteSlot: {
+    paddingTop: Spacing.four,
   },
 });
