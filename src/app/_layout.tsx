@@ -16,6 +16,9 @@ import { useTheme } from "@/hooks/use-theme";
 // Tall enough for 12pt labels, which the default bar height clips.
 const TAB_BAR_HEIGHT = 60;
 
+// Always open on Calculate, never on the locked History tab.
+export const unstable_settings = { anchor: "(calculator)" };
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -45,6 +48,7 @@ export default function RootLayout() {
     >
       <StatusBar style={isDark ? "light" : "dark"} />
       <Tabs
+        backBehavior="initialRoute"
         screenOptions={{
           headerShown: false,
           tabBarActiveTintColor: theme.primary,
